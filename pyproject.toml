@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "overturn"
+version = "0.1.0"
+description = "Proactive RAG Reliability and Knowledge Invalidation Engine using the Defeater Index"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "pydantic>=2.7.0",
+    "sqlalchemy>=2.0.30",
+    "alembic>=1.13.0",
+    "python-multipart>=0.0.9",
+    "httpx>=0.27.0",
+    "pypdf>=4.2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "ruff>=0.6.0",
+]
+postgres = [
+    "psycopg[binary]>=3.2.0",
+    "pgvector>=0.3.0",
+]
+ml = [
+    "sentence-transformers>=3.0.0",
+    "numpy>=1.26.0",
+]
+docx = [
+    "python-docx>=1.1.0",
+]
+otel = [
+    "opentelemetry-api>=1.25.0",
+    "opentelemetry-sdk>=1.25.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["apps*", "packages*", "research*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q --tb=short"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

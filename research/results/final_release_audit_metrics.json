@@ -1,0 +1,106 @@
+{
+  "static_audit": {
+    "python_files_scanned": 91,
+    "syntax_errors": [],
+    "todo_hits": [
+      {
+        "file": "scripts\\release_audit.py",
+        "line": 41,
+        "text": "if re.search(r\"\\b(TODO|FIXME|HACK|XXX)\\b\", line):"
+      }
+    ],
+    "bare_excepts": [],
+    "ui_defined_functions": 22,
+    "ui_event_handlers_checked": 14,
+    "ui_missing_handlers": [],
+    "openapi_paths": 67,
+    "ui_api_calls_checked": 28,
+    "ui_missing_routes": []
+  },
+  "defeater_and_verdict_matrix": {
+    "defeater_types_compiled": [
+      "COUNTEREXAMPLE",
+      "EXCEPTION",
+      "NEW_LIST_MEMBER",
+      "NEW_VALUE",
+      "SCOPE_CHANGE"
+    ],
+    "all_5_defeater_types_present": true,
+    "verdict_cases": [
+      {
+        "expected": "OVERTURNS",
+        "actual": "OVERTURNS",
+        "tier": "tier1_deterministic",
+        "confidence": 0.817,
+        "passed": true
+      },
+      {
+        "expected": "NARROWS",
+        "actual": "NARROWS",
+        "tier": "tier1_deterministic",
+        "confidence": 0.849,
+        "passed": true
+      },
+      {
+        "expected": "EXTENDS",
+        "actual": "EXTENDS",
+        "tier": "tier1_deterministic",
+        "confidence": 0.65,
+        "passed": true
+      },
+      {
+        "expected": "UNRELATED",
+        "actual": "UNRELATED",
+        "tier": "tier1_deterministic",
+        "confidence": 1.0,
+        "passed": true
+      },
+      {
+        "expected": "UNCERTAIN",
+        "actual": "UNCERTAIN",
+        "tier": "tier1_deterministic",
+        "confidence": 0.52,
+        "passed": true
+      }
+    ],
+    "all_5_verdicts_passed": true
+  },
+  "scaling_profile": [
+    {
+      "docs": 10,
+      "answers": 5,
+      "defeaters_indexed": 25,
+      "ingest_and_fts5_ms": 68.3,
+      "claim_and_defeater_compile_ms": 133.0,
+      "reverse_retrieval_ms": 19.93,
+      "candidates_returned": 5,
+      "verification_ms": 1.99,
+      "rss_mb": 95.93,
+      "peak_working_set_mb": 95.93
+    },
+    {
+      "docs": 50,
+      "answers": 25,
+      "defeaters_indexed": 125,
+      "ingest_and_fts5_ms": 277.6,
+      "claim_and_defeater_compile_ms": 561.3,
+      "reverse_retrieval_ms": 77.19,
+      "candidates_returned": 10,
+      "verification_ms": 4.31,
+      "rss_mb": 100.37,
+      "peak_working_set_mb": 100.37
+    },
+    {
+      "docs": 100,
+      "answers": 50,
+      "defeaters_indexed": 250,
+      "ingest_and_fts5_ms": 556.8,
+      "claim_and_defeater_compile_ms": 1154.8,
+      "reverse_retrieval_ms": 134.72,
+      "candidates_returned": 10,
+      "verification_ms": 3.83,
+      "rss_mb": 103.95,
+      "peak_working_set_mb": 104.95
+    }
+  ]
+}

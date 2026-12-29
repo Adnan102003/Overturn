@@ -1,0 +1,63 @@
+{
+  "project": "Overturn",
+  "version": "0.1.0",
+  "release_tag": "v0.1.0-lightweight-rc1",
+  "current_phase": "all_core_requirements_complete",
+  "alembic_head": "0002_research_access_control",
+  "last_successful_test_run": {
+    "command": "scripts/test.ps1 (pytest -v)",
+    "passed": 40,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 0
+  },
+  "ui_e2e_verification": {
+    "browser": "Google Chrome (headless CDP)",
+    "full_ui_passed": 20,
+    "full_ui_failed": 0,
+    "console_errors": 0,
+    "http_404s": 0,
+    "screenshots_total": 19
+  },
+  "research_api_rbac": {
+    "authenticated": true,
+    "rbac_enforced": true,
+    "workspace_isolation": true,
+    "ownership_and_visibility": true,
+    "rate_limit_per_min": 5,
+    "concurrency_lock": true,
+    "audit_logged": true,
+    "unread_alert_side_channel_fixed": true
+  },
+  "compact_neural_onnx": {
+    "runtime": "onnxruntime 1.32.0 + tokenizers 1.0.1 + numpy 2.6.0 (Python 3.14 win_amd64)",
+    "embedding_model": "Xenova/bge-small-en-v1.5 (INT8 ONNX, MIT, 33.12 MB)",
+    "nli_model": "Xenova/nli-deberta-v3-small (INT8 ONNX, Apache-2.0, 172.71 MB)",
+    "total_download_mb": 205.83,
+    "generative_llm_active": false,
+    "embedding_rss_mb": 146.21,
+    "nli_rss_mb": 380.26,
+    "peak_working_set_mb": 402.01,
+    "under_750mb_target": true
+  },
+  "scaling_1000docs_25ans_250def": {
+    "ingest_docs_per_sec": 42.63,
+    "incoming_monitor_ms": 227.99,
+    "ask_and_compile_per_q_ms": 418.03,
+    "db_size_mb": 10.52,
+    "concurrent_18_reqs_ms": 649.5,
+    "peak_working_set_mb": 170.87,
+    "errors": 0
+  },
+  "benchmarks": {
+    "smoke_v1": { "prec": 1.0, "rec": 1.0, "f1": 1.0, "ind_rec": 1.0, "ratio": 0.0631, "status": "partially_supported" },
+    "challenge_v2": { "prec": 0.583, "rec": 0.7, "f1": 0.636, "ind_rec": 0.625, "cand_rec": 1.0, "ratio": 0.0337, "status": "unsupported" },
+    "challenge_v3_deterministic": { "prec": 0.44, "rec": 0.733, "f1": 0.55, "ind_rec": 0.68, "cand_rec": 1.0, "ratio": 0.0203, "status": "unsupported" },
+    "challenge_v3_adaptive_neural_eval": { "prec": 0.375, "rec": 0.9, "f1": 0.529, "ind_rec": 0.92, "cand_rec": 1.0, "fp": 45, "peak_mb": 402.01 }
+  },
+  "assessments": {
+    "software_functionality": "verified_local_release_candidate_full_ui_rbac_and_compact_onnx",
+    "research_validity": "partially_supported_smoke_v1_unsupported_challenge_v2_v3",
+    "production_readiness": "not_production_ready"
+  }
+}

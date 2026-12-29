@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+htmlcov/
+.coverage
+
+# Node / Frontend
+node_modules/
+apps/web/dist/
+apps/web/.vite/
+*.tsbuildinfo
+test-results/
+playwright-report/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local Data, Databases & Downloaded Models
+data/
+data/models/
+*.onnx
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.bak
+uploads/
+logs/
+*.log
+
+# Packaged Releases & Temp Archives
+dist/
+build/
+*.zip
+*.tar.gz
+
+# Research large raw artifacts (keep summaries & scripts)
+research/datasets/raw/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

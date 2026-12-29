@@ -1,0 +1,274 @@
+{
+  "dataset": {
+    "name": "overturn_challenge_v3",
+    "checksum": "e86d7bfef8e3e624",
+    "source_type": "synthetic_challenge_v3",
+    "human_validated": false
+  },
+  "models": {
+    "embedding": {
+      "repo": "BAAI/bge-small-en-v1.5",
+      "onnx_repo": "Xenova/bge-small-en-v1.5",
+      "subdir": "bge-small-en-v1.5-int8",
+      "license": "MIT",
+      "estimated_download_mb": 34,
+      "estimated_peak_ram_mb": 260,
+      "dimension": 384,
+      "task": "neural_embedding",
+      "path": "D:\\PERSONAL PROJECTS\\Overturn\\data\\models\\bge-small-en-v1.5-int8",
+      "ready": true,
+      "onnx_file": "D:\\PERSONAL PROJECTS\\Overturn\\data\\models\\bge-small-en-v1.5-int8\\model_quantized.onnx",
+      "onnx_size_mb": 32.44,
+      "tokenizer_file": "D:\\PERSONAL PROJECTS\\Overturn\\data\\models\\bge-small-en-v1.5-int8\\tokenizer.json",
+      "config_file": "D:\\PERSONAL PROJECTS\\Overturn\\data\\models\\bge-small-en-v1.5-int8\\config.json"
+    },
+    "nli": {
+      "repo": "cross-encoder/nli-deberta-v3-small",
+      "onnx_repo": "Xenova/nli-deberta-v3-small",
+      "subdir": "nli-deberta-v3-small-int8",
+      "license": "Apache-2.0",
+      "estimated_download_mb": 172,
+      "estimated_peak_ram_mb": 480,
+      "task": "neural_nli",
+      "path": "D:\\PERSONAL PROJECTS\\Overturn\\data\\models\\nli-deberta-v3-small-int8",
+      "ready": true,
+      "onnx_file": "D:\\PERSONAL PROJECTS\\Overturn\\data\\models\\nli-deberta-v3-small-int8\\model_quantized.onnx",
+      "onnx_size_mb": 164.45,
+      "tokenizer_file": "D:\\PERSONAL PROJECTS\\Overturn\\data\\models\\nli-deberta-v3-small-int8\\tokenizer.json",
+      "config_file": "D:\\PERSONAL PROJECTS\\Overturn\\data\\models\\nli-deberta-v3-small-int8\\config.json"
+    },
+    "is_generative_llm": false
+  },
+  "embedding_smoke": {
+    "latency_ms": 328.2,
+    "sim_related": 0.7786,
+    "sim_unrelated": 0.4611,
+    "memory": {
+      "pid": 18776,
+      "rss_mb": 146.21,
+      "peak_working_set_mb": 146.21,
+      "private_bytes_mb": 123.33,
+      "method": "win32_GetProcessMemoryInfo"
+    }
+  },
+  "nli_smoke": [
+    {
+      "case": "num_change",
+      "scores": {
+        "contradiction": 0.9948,
+        "entailment": 0.0032,
+        "neutral": 0.0021
+      },
+      "latency_ms": 1441.11
+    },
+    {
+      "case": "exception",
+      "scores": {
+        "contradiction": 0.9995,
+        "entailment": 0.0002,
+        "neutral": 0.0004
+      },
+      "latency_ms": 32.14
+    },
+    {
+      "case": "entailment",
+      "scores": {
+        "contradiction": 0.0003,
+        "entailment": 0.9913,
+        "neutral": 0.0084
+      },
+      "latency_ms": 26.57
+    },
+    {
+      "case": "unrelated",
+      "scores": {
+        "contradiction": 0.9814,
+        "entailment": 0.0006,
+        "neutral": 0.018
+      },
+      "latency_ms": 25.68
+    },
+    {
+      "case": "paraphrase_contra",
+      "scores": {
+        "contradiction": 0.9961,
+        "entailment": 0.0004,
+        "neutral": 0.0035
+      },
+      "latency_ms": 31.18
+    },
+    {
+      "case": "list_ext",
+      "scores": {
+        "contradiction": 0.0009,
+        "entailment": 0.0001,
+        "neutral": 0.999
+      },
+      "latency_ms": 29.96
+    },
+    {
+      "case": "counterexample",
+      "scores": {
+        "contradiction": 0.9813,
+        "entailment": 0.0016,
+        "neutral": 0.017
+      },
+      "latency_ms": 29.72
+    }
+  ],
+  "gold_pair_comparison": {
+    "deterministic": {
+      "tp": 26,
+      "fn": 4,
+      "fp": 6,
+      "unc": 4
+    },
+    "neural_only": {
+      "tp": 15,
+      "fn": 15,
+      "fp": 13,
+      "unc": 1
+    },
+    "adaptive_hybrid": {
+      "tp": 27,
+      "fn": 3,
+      "fp": 17,
+      "unc": 4
+    }
+  },
+  "category_comparison": {
+    "EXCEPTION": {
+      "total": 10,
+      "det": 9,
+      "neural": 6,
+      "hybrid": 10
+    },
+    "NEW_VALUE": {
+      "total": 5,
+      "det": 5,
+      "neural": 3,
+      "hybrid": 4
+    },
+    "SCOPE_CHANGE": {
+      "total": 4,
+      "det": 4,
+      "neural": 0,
+      "hybrid": 4
+    },
+    "NEW_LIST_MEMBER": {
+      "total": 3,
+      "det": 0,
+      "neural": 1,
+      "hybrid": 1
+    },
+    "COUNTEREXAMPLE": {
+      "total": 4,
+      "det": 4,
+      "neural": 2,
+      "hybrid": 4
+    },
+    "CONFLICTING_AUTHORITY": {
+      "total": 2,
+      "det": 2,
+      "neural": 1,
+      "hybrid": 2
+    },
+    "JURISDICTION_CONFLICT": {
+      "total": 2,
+      "det": 2,
+      "neural": 2,
+      "hybrid": 2
+    }
+  },
+  "gold_pair_elapsed_ms": 5039.2,
+  "e2e_v3_comparison": [
+    {
+      "method": "defeater_index_deterministic",
+      "precision": 0.4643,
+      "recall": 0.8667,
+      "f1": 0.6047,
+      "indirect_recall": 0.84,
+      "candidate_recall": 1.0,
+      "tp": 26,
+      "fp_events": 30,
+      "fn": 4,
+      "uncertain_calls": 107,
+      "verifier_calls": 923,
+      "verifier_call_ratio": 0.08546,
+      "latency_ms": 342.7,
+      "rss_mb": 383.14,
+      "peak_working_set_mb": 402.01
+    },
+    {
+      "method": "defeater_index_adaptive_neural",
+      "precision": 0.375,
+      "recall": 0.9,
+      "f1": 0.5294,
+      "indirect_recall": 0.92,
+      "candidate_recall": 1.0,
+      "tp": 27,
+      "fp_events": 45,
+      "fn": 3,
+      "uncertain_calls": 458,
+      "verifier_calls": 923,
+      "verifier_call_ratio": 0.08546,
+      "latency_ms": 29028.0,
+      "rss_mb": 383.3,
+      "peak_working_set_mb": 402.01
+    },
+    {
+      "method": "defeater_index_neural_only",
+      "precision": 0.0306,
+      "recall": 0.5,
+      "f1": 0.0577,
+      "indirect_recall": 0.48,
+      "candidate_recall": 1.0,
+      "tp": 15,
+      "fp_events": 475,
+      "fn": 15,
+      "uncertain_calls": 12,
+      "verifier_calls": 923,
+      "verifier_call_ratio": 0.08546,
+      "latency_ms": 28613.8,
+      "rss_mb": 383.23,
+      "peak_working_set_mb": 402.01
+    }
+  ],
+  "memory_timeline": {
+    "idle": {
+      "pid": 18776,
+      "rss_mb": 87.91,
+      "peak_working_set_mb": 87.91,
+      "private_bytes_mb": 68.75,
+      "method": "win32_GetProcessMemoryInfo"
+    },
+    "after_embedding": {
+      "pid": 18776,
+      "rss_mb": 146.21,
+      "peak_working_set_mb": 146.21,
+      "private_bytes_mb": 123.33,
+      "method": "win32_GetProcessMemoryInfo"
+    },
+    "after_nli": {
+      "pid": 18776,
+      "rss_mb": 380.26,
+      "peak_working_set_mb": 402.01,
+      "private_bytes_mb": 364.96,
+      "method": "win32_GetProcessMemoryInfo"
+    },
+    "after_benchmark": {
+      "pid": 18776,
+      "rss_mb": 383.23,
+      "peak_working_set_mb": 402.01,
+      "private_bytes_mb": 366.86,
+      "method": "win32_GetProcessMemoryInfo"
+    },
+    "after_unload": {
+      "pid": 18776,
+      "rss_mb": 103.05,
+      "peak_working_set_mb": 402.01,
+      "private_bytes_mb": 79.46,
+      "method": "win32_GetProcessMemoryInfo"
+    }
+  }
+}
